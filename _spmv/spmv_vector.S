@@ -28,7 +28,7 @@ spmv_vector:
 	add	t1,a1,t1
 	ble	a6,zero,.final_reduc
 .calc_loop:
-	vsetvli	    a0,a6,e64,LMUL,ta,mu
+	vsetvli	    a0,a6,e64,LMUL,tu,mu
 	slli	    t4,a0,3
 	subw	    a6,a6,a0
 	vle64.v	    VREG_VEC_B,(t3)

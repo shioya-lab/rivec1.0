@@ -43,7 +43,7 @@ void spmv_intrinsics(const size_t nrows, double *a, uint64_t *ia, uint64_t *ja, 
                 v_idx_row = _MM_LOAD_u64(&ja[idx+colid], gvl);
                 v_idx_row = _MM_SLL_VX_u64(v_idx_row, 3, gvl);
                 vx        = _MM_LOAD_INDEX_f64(x, v_idx_row, gvl);
-                vprod     = _MM_MACC_f64(vprod,va, vx, gvl);
+                vprod     = __riscv_vfmacc_vv_f64m1_tu(vprod, va, vx, gvl);
             }
             
             gvl       = _MMR_VSETVL_E64M1(nnz_row);
