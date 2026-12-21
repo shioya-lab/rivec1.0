@@ -32,7 +32,7 @@ void matrixmul_intrinsics(data_t *a, data_t *b, data_t *c, int n, int m, int p) 
                 vfloat64m1_t vb = _MM_LOAD_STRIDE_f64(&b[k*n+j], n * sizeof(data_t), gvl);
                 
                 // A[0]*B[0], A[1]*B[1],... A[n]*B[n]
-                vprod  = _MM_MACC_f64(vprod,va, vb, gvl); 
+                vprod  = __riscv_vfmacc_vv_f64m1_tu(vprod, va, vb, gvl); 
   
             }//k
             gvl = _MMR_VSETVL_E64M1(p);
